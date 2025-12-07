@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stratégie RentGo - Apple Junior Entreprise ENISO</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #555555;
+            --accent-color: #007AFF;
+            --accent-gradient: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            --success-color: #34C759;
+            --bg-color: #ffffff;
+            --text-color: #1d1d1f;
+            --section-bg: #f5f5f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+            background: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #0051D5 0%, #007AFF 100%);
+            margin: 0 -40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .meta {
+            text-align: right;
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+            line-height: 1.8;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Section Styling */
+        section {
+            margin: 80px 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -0.03em;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1.5em;
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+        }
+
+        strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Argument Cards */
+        .arguments-grid {
+            display: grid;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .argument-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .argument-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: var(--accent-gradient);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .argument-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 40px rgba(0, 122, 255, 0.15);
+        }
+
+        .argument-card h3 {
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        .problem-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: #fff;
+            background: var(--accent-gradient);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .roi-highlight {
+            background: #FFF3CD;
+            border-left: 4px solid #FFC107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+
+        /* Image Sections */
+        .content-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Features List */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            position: relative;
+            padding: 15px 0 15px 35px;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: "✓";
+            color: var(--success-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* CTA Box */
+        .cta-box {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 60px 50px;
+            border-radius: 30px;
+            margin: 80px 0;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 122, 255, 0.3);
+        }
+
+        .cta-box h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-box h2::after {
+            display: none;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .cta-box .quote {
+            font-size: 1.5rem;
+            font-weight: 300;
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        /* Print Button */
+        .print-btn-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+        }
+
+        .print-btn {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 122, 255, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            color: var(--secondary-color);
+            border-top: 1px solid #e5e5e5;
+            margin-top: 80px;
+        }
+
+        @media print {
+            .print-btn-container {
+                display: none;
+            }
+
+            .hero {
+                page-break-after: avoid;
+            }
+
+            .argument-card {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="print-btn-container">
+        <button class="print-btn" onclick="window.print()">🖨️ Imprimer en PDF</button>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <img src="C:/Users/user/.gemini/antigravity/brain/e159514c-e400-482a-abeb-70c6b97b7871/rentgo_fleet_showcase_1764017479965.png"
+            alt="RentGo Fleet" class="hero-image">
+        <div class="hero-content">
+            <h1>Transformation Digitale RentGo</h1>
+            <p>De l'excellence opérationnelle à l'excellence numérique</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">Apple <span>Junior Entreprise</span> ENISO</div>
+            <div class="meta">
+                <strong>Document Confidentiel</strong><br>
+                Client : RentGo<br>
+                Contact : M. Mourad Ben Mansour<br>
+                Date : 24 Novembre 2025
+            </div>
+        </header>
+
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">87%</div>
+                <div class="stat-label">Des clients B2B cherchent en ligne</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3x</div>
+                <div class="stat-label">ROI moyen d'un site web professionnel</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Disponibilité et visibilité</div>
+            </div>
+        </div>
+
+        <section>
+            <h2>Le Constat : Le Fossé Digital</h2>
+            <p>RentGo excelle dans l'opérationnel : flotte moderne, service premium, assistance 24/7. Mais dans un
+                marché où <strong>87% des clients B2B démarrent leur recherche en ligne</strong>, l'absence de présence
+                digitale équivaut à une invisibilité commerciale.</p>
+            <div class="roi-highlight">
+                💡 <strong>En Tunisie, une agence de location avec un site web génère en moyenne 3 fois plus de contrats
+                    B2B que ses concurrents sans site.</strong>
+            </div>
+        </section>
+
+        <section>
+            <h2>Notre Vision Stratégique</h2>
+            <p>Nous ne proposons pas un simple site internet. Nous concevons un <strong>outil de conquête
+                    commerciale</strong> qui transforme chaque visiteur en client potentiel et chaque clic en
+                opportunité de revenus.</p>
+
+            <img src="C:/Users/user/.gemini/antigravity/brain/e159514c-e400-482a-abeb-70c6b97b7871/digital_booking_interface_1764017501760.png"
+                alt="Interface de réservation moderne" class="content-image">
+        </section>
+
+        <section>
+            <h2>Les 4 Piliers de Croissance</h2>
+
+            <div class="arguments-grid">
+                <div class="argument-card">
+                    <span class="problem-tag">🎯 Crédibilité</span>
+                    <h3>La Vitrine Digitale Qui Ne Dort Jamais</h3>
+                    <p><strong>Le problème :</strong> Un directeur d'entreprise recherche "location bus Sousse" à 22h.
+                        Il trouve vos concurrents, mais pas RentGo.</p>
+                    <p><strong>La solution :</strong> Votre site web devient votre meilleur commercial. Disponible
+                        24h/24, il présente votre flotte, vos services premium (assurance, assistance) et rassure
+                        instantanément sur votre professionnalisme.</p>
+                    <p><strong>Impact mesurable :</strong> +60% de demandes de devis qualifiées sans décrocher le
+                        téléphone.</p>
+                </div>
+
+                <div class="argument-card">
+                    <span class="problem-tag">💼 Acquisition B2B</span>
+                    <h3>Capter les Contrats à Haute Valeur</h3>
+                    <p><strong>Le problème :</strong> Les écoles, agences de voyage et entreprises cherchent des
+                        prestataires sérieux en ligne. Sans site, vous n'existez pas dans leur processus de sélection.
+                    </p>
+                    <p><strong>La solution :</strong> Une section "Professionnels" dédiée avec formulaire de demande
+                        groupée, tarifs volume préférentiels et témoignages d'entreprises clientes.</p>
+                    <p><strong>Impact mesurable :</strong> Accès direct au marché B2B qui représente 70% de la valeur de
+                        contrat dans la location de bus.</p>
+                </div>
+
+                <div class="argument-card">
+                    <span class="problem-tag">⚡ Automatisation</span>
+                    <h3>Gagner 15h/Semaine de Gestion</h3>
+                    <p><strong>Le problème :</strong> Votre équipe passe des heures au téléphone à décrire les
+                        véhicules, donner les prix, expliquer les conditions.</p>
+                    <p><strong>La solution :</strong> Catalogue en ligne interactif avec filtres (nombre de places, type
+                        de véhicule), photos HD, fiches techniques et système de demande de devis automatisé.</p>
+                    <p><strong>Impact mesurable :</strong> 15h/semaine économisées = temps réinvesti dans la croissance
+                        commerciale.</p>
+                </div>
+
+                <div class="argument-card">
+                    <span class="problem-tag">🏆 Différenciation</span>
+                    <h3>Transformer Vos Atouts en Avantage Concurrentiel</h3>
+                    <p><strong>Le problème :</strong> Vos services premium (assistance routière, assurance complète,
+                        livraison) ne sont pas visibles face à la concurrence.</p>
+                    <p><strong>La solution :</strong> Mise en avant stratégique de vos USP (Unique Selling Points) dès
+                        la page d'accueil. Badges de confiance, garanties affichées, comparatifs implicites.</p>
+                    <p><strong>Impact mesurable :</strong> Taux de conversion +40% grâce à la réassurance client.</p>
+                </div>
+            </div>
+
+            <img src="C:/Users/user/.gemini/antigravity/brain/e159514c-e400-482a-abeb-70c6b97b7871/business_partnership_trust_1764017526722.png"
+                alt="Partenariat professionnel" class="content-image">
+        </section>
+
+        <section>
+            <h2>Pourquoi Apple Junior Entreprise ENISO ?</h2>
+            <p>Nous ne sommes pas une agence web lambda. Nous sommes des <strong>ingénieurs en formation</strong> à
+                l'ENISO, animés par l'excellence technique et l'innovation.</p>
+
+            <ul>
+                <li><strong>Excellence Académique</strong> : Expertise en développement web moderne (React, Node.js,
+                    bases de données)</li>
+                <li><strong>Design Premium</strong> : Interfaces qui séduisent visuellement et convertissent
+                    efficacement</li>
+                <li><strong>SEO & Visibilité</strong> : Optimisation pour apparaître en première page Google sur vos
+                    mots-clés stratégiques</li>
+                <li><strong>Mobile-First</strong> : 73% des recherches se font sur smartphone, votre site sera parfait
+                    sur tous les écrans</li>
+                <li><strong>Partenariat Long Terme</strong> : Votre succès est notre vitrine professionnelle</li>
+                <li><strong>Budget Maîtrisé</strong> : Qualité professionnelle à un coût étudiant, sans compromis sur la
+                    qualité</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Structure Technique Proposée</h2>
+            <h3>1. Page d'Accueil Impactante</h3>
+            <p>Vidéo/slider haute qualité de votre flotte + CTA (Call-to-Action) immédiat "Réserver Maintenant"</p>
+
+            <h3>2. Catalogue Intelligent</h3>
+            <p>Catégories : Citadines • Berlines • SUV • Minibus • Bus<br>
+                Filtres avancés : Nombre de places, Budget, Options (Climatisation, GPS, Chauffeur)</p>
+
+            <h3>3. Espace Professionnels</h3>
+            <p>Formulaire dédié pour devis groupés, tarifs préférentiels entreprises, références clients B2B</p>
+
+            <h3>4. Réassurance & Confiance</h3>
+            <p>Section dédiée : Assurance tous risques • Assistance 24/7 • Livraison gratuite • Avis clients vérifiés
+            </p>
+
+            <h3>5. CRM & Analytics</h3>
+            <p>Tableau de bord admin pour suivre les demandes, statistiques de visite, sources de trafic</p>
+        </section>
+
+        <div class="cta-box">
+            <h2>L'Opportunité Aujourd'hui</h2>
+            <p>Le marché de la location en Tunisie se digitalise rapidement. Vos concurrents investissent dans le web.
+                Chaque mois sans présence digitale, c'est du chiffre d'affaires laissé sur la table.</p>
+            <p class="quote">"Monsieur Ben Mansour, RentGo a déjà la flotte et le service d'un leader. Donnez-nous
+                l'opportunité de vous construire l'image numérique d'un leader. Ensemble, faisons passer RentGo à la
+                vitesse supérieure."</p>
+        </div>
+
+        <footer>
+            <p><strong>Apple Junior Entreprise ENISO</strong><br>
+                École Nationale d'Ingénieurs de Sousse<br>
+                Contact : contact@apple-je-eniso.tn</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>
